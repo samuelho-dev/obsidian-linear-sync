@@ -9,7 +9,7 @@
 
 ## 📋 Overview
 
-This plugin provides seamless bidirectional integration between Linear project management and Obsidian knowledge management, automatically organizing issues into team-specific directories with progressive documentation templates.
+Bidirectional sync between Linear issues and Obsidian with automatic file generation, multi-team support, and state-based organization.
 
 ### Key Features (v1.0)
 
@@ -31,7 +31,6 @@ This plugin provides seamless bidirectional integration between Linear project m
 
 - **v2.0**: Advanced conflict resolution (vector clocks, CRDTs), enhanced webhook features
 - **v3.0**: Real-time HTTP webhooks (if Obsidian adds server capability), collaborative editing
-- See [ROADMAP.md](ROADMAP.md) for details
 
 ## 🏗️ System Architecture (v1.0)
 
