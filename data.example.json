@@ -1,0 +1,36 @@
+{
+  "apiKey": "",
+  "selectedTeamIds": [],
+  "teamConfigs": {},
+  "syncMethod": "polling",
+  "pollingConfig": {
+    "intervalMinutes": 5
+  },
+  "webhookConfig": {
+    "endpointPath": "/linear/webhook",
+    "batchSize": 10,
+    "maxRetries": 3
+  },
+  "syncDirection": "linear-to-obsidian",
+  "conflictResolution": "most-recent-wins",
+  "syncPriority": true,
+  "syncEstimate": true,
+  "syncDueDate": true,
+  "externalConnection": {
+    "enabled": false
+  },
+  "syncState": {
+    "lastFullSync": null,
+    "lastIncrementalSync": null,
+    "lastSyncedUpdatedAt": null,
+    "incrementalSyncCount": 0
+  },
+  "incrementalSync": {
+    "enabled": true,
+    "fullSyncInterval": 10
+  },
+  "stateManager": {
+    "selectedTeam": null,
+    "columnToStateId": {}
+  }
+}

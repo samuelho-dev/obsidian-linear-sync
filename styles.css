@@ -1,0 +1,756 @@
+/* Linear Sync Plugin Styles */
+
+.linear-sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.linear-sync-status.synced {
+  background-color: var(--interactive-success);
+  color: var(--text-on-accent);
+}
+
+.linear-sync-status.pending {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.linear-sync-status.error {
+  background-color: var(--text-error);
+  color: white;
+}
+
+.linear-sync-modal input {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.linear-sync-modal button {
+  padding: 8px 16px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.linear-sync-modal button:hover {
+  background: var(--interactive-accent-hover);
+}
+
+/* Kanban integration styles */
+.kanban-plugin__item.has-linear {
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.kanban-plugin__item .linear-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.75em;
+  padding: 2px 6px;
+  background: var(--background-secondary);
+  border-radius: 3px;
+  color: var(--text-muted);
+}
+
+/* Priority indicators */
+.linear-priority-urgent {
+  color: var(--text-error);
+  font-weight: bold;
+}
+
+.linear-priority-high {
+  color: var(--text-warning);
+  font-weight: 600;
+}
+
+.linear-priority-normal {
+  color: var(--text-normal);
+}
+
+.linear-priority-low {
+  color: var(--text-muted);
+}
+
+/* Setup Wizard Styles */
+.linear-sync-wizard {
+  padding: 20px;
+  min-width: 600px;
+  max-width: 800px;
+}
+
+.wizard-progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  position: relative;
+  opacity: 0.4;
+}
+
+.wizard-step.active {
+  opacity: 1;
+}
+
+.wizard-step.completed {
+  opacity: 0.7;
+}
+
+.wizard-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--background-modifier-border);
+  z-index: -1;
+}
+
+.wizard-step.completed:not(:last-child)::after {
+  background: var(--interactive-accent);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--background-secondary);
+  border: 2px solid var(--background-modifier-border);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.wizard-step.active .step-number {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+}
+
+.wizard-step.completed .step-number {
+  background: var(--interactive-success);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-success);
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.wizard-step.active .step-label {
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.wizard-step-content {
+  margin-top: 20px;
+}
+
+.wizard-step-content h2 {
+  margin-bottom: 10px;
+}
+
+.wizard-team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.wizard-team-option {
+  padding: 15px;
+  border: 2px solid var(--background-modifier-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wizard-team-option:hover {
+  border-color: var(--interactive-accent);
+  background: var(--background-secondary);
+}
+
+.wizard-team-option.selected {
+  border-color: var(--interactive-accent);
+  background: var(--background-secondary);
+}
+
+.team-name {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.team-key {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.wizard-buttons {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.wizard-error {
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--background-modifier-error);
+  border-left: 3px solid var(--text-error);
+  border-radius: 4px;
+}
+
+.wizard-warning {
+  color: var(--text-warning);
+  font-style: italic;
+}
+
+.wizard-path-preview {
+  margin: 15px 0;
+  padding: 10px;
+  background: var(--background-secondary);
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 14px;
+}
+
+.wizard-summary {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--background-secondary);
+  border-radius: 8px;
+}
+
+.wizard-summary h3 {
+  margin-bottom: 15px;
+}
+
+.wizard-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wizard-summary li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.wizard-summary li:last-child {
+  border-bottom: none;
+}
+
+.wizard-api-key-input {
+  width: 100% !important;
+}
+
+/* Team Settings Modal Styles */
+.linear-sync-team-settings {
+  padding: 1rem;
+  width: 100%;
+  max-width: min(90vw, 800px);
+  box-sizing: border-box;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .linear-sync-team-settings {
+    padding: 0.75rem;
+    max-width: 100vw;
+  }
+
+  /* Stack settings on mobile */
+  .linear-sync-team-settings .setting-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .linear-sync-team-settings .setting-item-control {
+    width: 100% !important;
+    margin-top: 0.5rem;
+  }
+
+  .linear-sync-team-settings .setting-item-name {
+    min-width: 100% !important;
+  }
+}
+
+.team-settings-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.team-settings-section:last-of-type {
+  border-bottom: none;
+}
+
+.team-settings-section h3 {
+  margin-bottom: 15px;
+  color: var(--text-accent);
+}
+
+/* State Configuration Styles */
+.state-config-section {
+  margin: 20px 0;
+  padding: 15px;
+  background: var(--background-secondary);
+  border-radius: 8px;
+  border-left: 4px solid var(--background-modifier-border);
+}
+
+.state-config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.state-config-header h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.state-color-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* Template File List Styles (Phase 4: compact) */
+.template-files-section {
+  margin: 10px 0;
+}
+
+.template-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 8px;
+  background: var(--background-primary);
+  border-radius: 4px;
+  min-height: 40px;
+}
+
+.template-file-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.template-file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--background-secondary);
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.template-file-input {
+  flex: 1;
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+}
+
+.template-file-input:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+}
+
+.template-file-name {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.template-file-remove {
+  background: transparent;
+  border: none;
+  color: var(--text-error);
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 8px;
+  line-height: 1;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.template-file-remove:hover {
+  color: var(--text-error-hover);
+}
+
+/* Template Progression Preview */
+.template-preview {
+  margin-top: 15px;
+  padding: 12px;
+  background: var(--background-primary-alt);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 4px;
+}
+
+.template-preview-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-accent);
+}
+
+.template-preview ul {
+  margin: 5px 0;
+  padding-left: 20px;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+}
+
+.template-preview li {
+  color: var(--text-muted);
+  margin: 4px 0;
+}
+
+/* Team Settings Actions */
+.team-settings-actions {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid var(--background-modifier-border);
+}
+
+/* Multi-Team Settings UI */
+.team-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.team-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: var(--background-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  transition: border-color 0.2s;
+}
+
+.team-list-item:hover {
+  border-color: var(--interactive-accent);
+}
+
+.team-list-item.disabled {
+  opacity: 0.5;
+}
+
+.team-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-list-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.team-list-key {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+}
+
+.team-list-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.team-list-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.team-list-actions .setting-item.no-border {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* Modal Component Styles */
+.linear-sync-confirm-message,
+.linear-sync-input-message {
+  margin-bottom: 20px;
+}
+
+.linear-sync-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.linear-sync-modal .setting-item-control input {
+  width: 100%;
+}
+
+/* Directory Preview Styles */
+.directory-preview {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background: var(--background-secondary);
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.directory-preview-header {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-normal);
+}
+
+.directory-preview-box {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  color: var(--text-muted);
+  padding: 0.5rem;
+  background: var(--background-primary);
+  border-radius: 4px;
+  white-space: pre;
+}
+
+.preview-base {
+  font-weight: 600;
+  color: var(--text-accent);
+}
+
+.preview-subdir {
+  padding-left: 1rem;
+}
+
+/* Collapsible State Section Styles */
+.state-config-section {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+}
+
+.state-advanced-toggle {
+  cursor: pointer;
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  transition: background-color 0.2s;
+}
+
+.state-advanced-toggle:hover {
+  background: var(--background-secondary);
+}
+
+.state-advanced-toggle .setting-item-name {
+  font-weight: 500;
+  color: var(--text-accent);
+}
+
+.state-advanced-container {
+  margin-top: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.state-advanced-box {
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: 4px;
+  border-left: 3px solid var(--interactive-accent);
+}
+
+
+/* State Configuration Card Styles */
+.state-config-card {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  border-left: 4px solid var(--interactive-accent);
+}
+
+.state-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.state-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.state-card-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.state-card-field {
+  border: none;
+  padding: 0.5rem 0;
+}
+
+.state-card-field .setting-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.state-card-field .setting-item-description {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Color Dot Styles (Phase 1) */
+.state-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+.state-card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Phase 2: Compact collapsible card styles */
+.state-card-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.state-card-header-right .setting-item {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Collapsed card: minimal height (Phase 4: ultra-compact) */
+.state-config-card:not(:has(.state-card-fields)) {
+  padding: 12px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.state-config-card:not(:has(.state-card-fields)) .state-card-header {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  width: 100%;
+}
+
+/* Compact spacing (Phase 4) */
+.state-config-card {
+  padding: 12px;
+  margin: 0.5rem 0;
+}
+
+.state-card-header {
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.state-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Compact field spacing (Phase 4) */
+.state-card-fields .setting-item {
+  padding: 0.4rem 0;
+  margin: 0;
+}
+
+.state-card-fields .setting-item-name {
+  font-size: 12px;
+}
+
+.state-card-fields .setting-item-description {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* Phase 3: Drag-and-drop styles */
+.state-drag-handle {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  user-select: none;
+  padding: 0 4px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.state-drag-handle:hover {
+  opacity: 1;
+}
+
+.state-config-card.dragging {
+  opacity: 0.5;
+  border: 2px dashed var(--interactive-accent);
+}
+
+.state-config-card[draggable="true"] {
+  transition: all 0.2s ease;
+}
+
+.state-config-card[draggable="true"]:hover {
+  border-color: var(--interactive-accent);
+}

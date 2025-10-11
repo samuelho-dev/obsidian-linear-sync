@@ -1,0 +1,11 @@
+{
+  "id": "obsidian-linear-sync",
+  "name": "Linear Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Automatic bidirectional sync between Obsidian Kanban boards (TRACKER.md) and Linear issues. Syncs issue states, folders, and metadata without manual commands.",
+  "author": "Samuel Ho",
+  "authorUrl": "https://samuelho.space",
+  "fundingUrl": "https://samuelho.space",
+  "isDesktopOnly": false
+}
