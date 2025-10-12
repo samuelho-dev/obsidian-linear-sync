@@ -114,7 +114,7 @@ export class Logger {
   private readonly prefix: string;
 
   log(message: string, ...args: any[]) {
-    console.log(`[${this.prefix}] ${message}`, ...args);
+    // Log message
   }
 
   error(message: string, error: unknown) {

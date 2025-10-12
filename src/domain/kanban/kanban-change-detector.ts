@@ -141,9 +141,6 @@ export class KanbanChangeDetector {
       );
 
       if (!newStateId) {
-        console.warn(
-          `[Kanban Change Detector] No state mapping for column: ${comparison.newColumn}`,
-        );
         continue;
       }
 
@@ -175,9 +172,6 @@ export class KanbanChangeDetector {
     return changes.filter((change) => {
       // Must have a valid state mapping
       if (!change.newStateId) {
-        console.warn(
-          `[Kanban Change Detector] Invalid state ID for ${change.identifier}`,
-        );
         return false;
       }
 

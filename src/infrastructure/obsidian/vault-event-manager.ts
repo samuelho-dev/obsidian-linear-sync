@@ -92,8 +92,6 @@ export class VaultEventManager {
         }
       }),
     );
-
-    console.log("[VaultEventManager] Started watching vault changes");
   }
 
   /**
@@ -111,8 +109,6 @@ export class VaultEventManager {
     this.teamHandlers.clear();
 
     this.enabled = false;
-
-    console.log("[VaultEventManager] Stopped watching vault changes");
   }
 
   /**
@@ -128,9 +124,6 @@ export class VaultEventManager {
   private async handleMetadataChange(file: TFile) {
     // Skip if plugin wrote this file
     if (this.writeTracker.wasRecentlyWritten(file.path)) {
-      console.log(
-        `[VaultEventManager] Skipping file ${file.path} (written by plugin)`,
-      );
       return;
     }
 
@@ -172,9 +165,6 @@ export class VaultEventManager {
   private async handleKanbanChange(file: TFile) {
     // Skip if plugin wrote this file
     if (this.writeTracker.wasRecentlyWritten(file.path)) {
-      console.log(
-        `[VaultEventManager] Skipping kanban ${file.path} (written by plugin)`,
-      );
       return;
     }
 

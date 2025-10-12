@@ -87,7 +87,7 @@ debouncer.cancelAll();
 
 // Check if operation is pending
 if (debouncer.isDebouncing('save')) {
-  console.log('Save operation pending...');
+  // Operation is pending
 }
 ```
 
@@ -111,7 +111,7 @@ export class DebounceMap {
       try {
         await callback();
       } catch (error) {
-        console.error(`[Debouncer] Error in callback for ${key}:`, error);
+        // Handle error appropriately
       }
     }, delay);
 
@@ -220,7 +220,7 @@ getStats() {
 
 // Warn on excessive timers
 if (this.timers.size > 1000) {
-  console.warn('[Debouncer] High number of active timers:', this.timers.size);
+  // Handle high timer count
 }
 ```
 

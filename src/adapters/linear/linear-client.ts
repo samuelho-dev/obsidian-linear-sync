@@ -178,10 +178,6 @@ export class LinearClient {
         return issue;
       } catch (error) {
         // Issue not found or access denied
-        console.warn(
-          `[Linear Client] Could not fetch issue ${issueId}:`,
-          error,
-        );
         return null;
       }
     });
@@ -568,14 +564,6 @@ export class LinearClient {
           );
           throw lastError;
         }
-
-        // Log retry attempt
-        console.warn(
-          `[Linear Client] ${operationName} failed (attempt ${attempt + 1}/${
-            this.retryConfig.maxRetries + 1
-          }), retrying in ${delay}ms:`,
-          lastError.message,
-        );
 
         // Wait before retry
         await this.sleep(delay);

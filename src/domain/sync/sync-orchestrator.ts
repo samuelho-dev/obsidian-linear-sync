@@ -198,20 +198,14 @@ export class SyncOrchestrator {
     const linearId = metadata.linear_id as string;
     const identifier = metadata.linear_identifier as string;
 
-    console.log(
-      `[SyncOrchestrator] Processing metadata change for ${identifier || linearId}`,
-    );
-
     // Fetch current issue from Linear
     const issue = await this.linearClient.fetchIssue(linearId);
     if (!issue) {
-      console.warn(`[SyncOrchestrator] Issue ${linearId} not found in Linear`);
       return;
     }
 
     // For now, we'll skip the actual change detection and update
     // This would need to be properly implemented with the new architecture
-    console.log(`[SyncOrchestrator] Metadata change handling simplified`);
   }
 
   /**
@@ -240,9 +234,6 @@ export class SyncOrchestrator {
         (s) => s.name === change.toColumn,
       );
       if (!targetState) {
-        console.warn(
-          `[SyncOrchestrator] No workflow state found for column: ${change.toColumn}`,
-        );
         continue;
       }
 
@@ -250,9 +241,6 @@ export class SyncOrchestrator {
         await this.linearClient.updateIssueState(
           change.issueId,
           targetState.id,
-        );
-        console.log(
-          `[SyncOrchestrator] Updated issue ${change.issueId} to state ${change.toColumn}`,
         );
       } catch (error) {
         console.error(
@@ -268,8 +256,5 @@ export class SyncOrchestrator {
    */
   async refreshKanbanBoard(teamConfig: TeamConfig) {
     // Kanban refresh simplified - handled separately
-    console.log(
-      `[SyncOrchestrator] Kanban refresh for team ${teamConfig.teamName}`,
-    );
   }
 }
