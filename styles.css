@@ -754,3 +754,29 @@
 .state-config-card[draggable="true"]:hover {
   border-color: var(--interactive-accent);
 }
+
+/* Webhook URL input */
+.webhook-url-input-full-width {
+  width: 100% !important;
+}
+
+/* Webhook info box */
+.webhook-info-box {
+  margin-top: 1em;
+  padding: 1em;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+}
+
+/* State card interactions */
+.state-card-header-clickable {
+  cursor: pointer;
+}
+
+.drag-handle-grabbable {
+  cursor: grab;
+}
+
+.dragging-active .drag-handle-grabbable {
+  cursor: grabbing;
+}

@@ -149,11 +149,14 @@ export class LinearSyncSettingTab extends PluginSettingTab {
         const warning = containerEl.createDiv({
           cls: "setting-item-description mod-warning",
         });
-        warning.innerHTML = `
-          <strong>⚠️ Local REST API plugin required</strong><br>
-          Webhook sync requires the Local REST API plugin to be installed and enabled.<br>
-          <a href="obsidian://show-plugin?id=obsidian-local-rest-api">Install Local REST API Plugin</a>
-        `;
+        warning.createEl('strong', { text: '⚠️ Local REST API plugin required' });
+        warning.createEl('br');
+        warning.appendText('Webhook sync requires the Local REST API plugin to be installed and enabled.');
+        warning.createEl('br');
+        warning.createEl('a', {
+          text: 'Install Local REST API Plugin',
+          href: 'obsidian://show-plugin?id=obsidian-local-rest-api'
+        });
       } else {
         // Display webhook URL
         const localRestApiSettings = this.getLocalRestApiSettings();
@@ -166,7 +169,7 @@ export class LinearSyncSettingTab extends PluginSettingTab {
           .setDesc("Copy this URL to Linear webhook settings")
           .addText((text) => {
             text.setValue(webhookUrl).setDisabled(true);
-            text.inputEl.style.width = "100%";
+            text.inputEl.addClass("webhook-url-input-full-width");
           })
           .addButton((btn) =>
             btn.setButtonText("📋 Copy").onClick(() => {
@@ -203,24 +206,48 @@ export class LinearSyncSettingTab extends PluginSettingTab {
         });
 
       // Webhook setup instructions
-      const webhookInfo = containerEl.createDiv({ cls: "setting-item-description" });
-      webhookInfo.style.marginTop = "1em";
-      webhookInfo.style.padding = "1em";
-      webhookInfo.style.backgroundColor = "var(--background-secondary)";
-      webhookInfo.style.borderRadius = "4px";
-      webhookInfo.innerHTML = `
-        <strong>📡 Webhook Setup Required</strong><br><br>
-        To receive webhooks from Linear, you need to expose your local Obsidian instance via a public tunnel.<br><br>
-        <strong>Setup Steps:</strong><br>
-        1. Install a tunnel provider (choose one):<br>
-        &nbsp;&nbsp;• <a href="https://ngrok.com/download">ngrok</a> (recommended, free tier available)<br>
-        &nbsp;&nbsp;• <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/">Cloudflare Tunnel</a><br>
-        &nbsp;&nbsp;• localtunnel (via npm)<br><br>
-        2. Start tunnel pointing to port <code>27123</code> (Local REST API default)<br>
-        3. Copy your tunnel URL and configure Linear webhook with:<br>
-        &nbsp;&nbsp;<code>https://your-tunnel-url${this.plugin.settings.webhookConfig.endpointPath}</code><br><br>
-        📖 See <a href="https://github.com/your-repo/obsidian-linear-sync-plugin#webhook-setup">README - Webhook Setup</a> for detailed instructions.
-      `;
+      const webhookInfo = containerEl.createDiv({ cls: "setting-item-description webhook-info-box" });
+      webhookInfo.createEl('strong', { text: '📡 Webhook Setup Required' });
+      webhookInfo.createEl('br');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('To receive webhooks from Linear, you need to expose your local Obsidian instance via a public tunnel.');
+      webhookInfo.createEl('br');
+      webhookInfo.createEl('br');
+      webhookInfo.createEl('strong', { text: 'Setup Steps:' });
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('1. Install a tunnel provider (choose one):');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('\u00A0\u00A0• ');
+      webhookInfo.createEl('a', { text: 'ngrok', href: 'https://ngrok.com/download' });
+      webhookInfo.appendText(' (recommended, free tier available)');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('\u00A0\u00A0• ');
+      webhookInfo.createEl('a', {
+        text: 'Cloudflare Tunnel',
+        href: 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/'
+      });
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('\u00A0\u00A0• localtunnel (via npm)');
+      webhookInfo.createEl('br');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('2. Start tunnel pointing to port ');
+      webhookInfo.createEl('code', { text: '27123' });
+      webhookInfo.appendText(' (Local REST API default)');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('3. Copy your tunnel URL and configure Linear webhook with:');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('\u00A0\u00A0');
+      webhookInfo.createEl('code', {
+        text: `https://your-tunnel-url${this.plugin.settings.webhookConfig.endpointPath}`
+      });
+      webhookInfo.createEl('br');
+      webhookInfo.createEl('br');
+      webhookInfo.appendText('📖 See ');
+      webhookInfo.createEl('a', {
+        text: 'README - Webhook Setup',
+        href: 'https://github.com/your-repo/obsidian-linear-sync-plugin#webhook-setup'
+      });
+      webhookInfo.appendText(' for detailed instructions.');
     }
   }
 
@@ -488,10 +515,7 @@ export class LinearSyncSettingTab extends PluginSettingTab {
             workspaceId = org?.id;
             workspaceName = org?.name;
           } catch (error) {
-            console.warn(
-              "[Linear Sync] Could not fetch workspace info:",
-              error,
-            );
+            // Workspace info optional
           }
 
           // Create state configs with sensible defaults

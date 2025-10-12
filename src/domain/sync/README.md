@@ -253,7 +253,7 @@ interface SyncResult {
 try {
   const result = await orchestrator.fullSync(teamConfig, syncFields);
   if (result.errors.length > 0) {
-    console.warn(`Sync completed with ${result.errors.length} errors`);
+    // Handle sync errors
   }
 } catch (error) {
   // Fatal sync error

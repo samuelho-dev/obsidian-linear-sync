@@ -151,11 +151,7 @@ Please:
     operation: string,
     details?: Record<string, unknown>,
   ) {
-    if (details) {
-      console.log(`[Linear Sync Template] ${operation}:`, details);
-    } else {
-      console.log(`[Linear Sync Template] ${operation}`);
-    }
+    // Logging removed - only console.error statements are kept
   }
 
   /**

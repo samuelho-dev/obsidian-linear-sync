@@ -121,7 +121,7 @@ const changes = detector.detectBoardChanges(oldBoard, newBoard);
 
 // Process changes
 for (const change of changes) {
-  console.log(`${change.identifier}: ${change.oldColumn} -> ${change.newColumn}`);
+  // Handle change: ${change.identifier}: ${change.oldColumn} -> ${change.newColumn}
 }
 ```
 
@@ -185,7 +185,6 @@ if (!content.includes("##")) {
 
 // Validate state mapping
 if (!teamConfig.stateConfigs.find(s => s.kanbanColumn === columnName)) {
-  console.warn(`No state mapping for column: ${columnName}`);
   return null;
 }
 ```

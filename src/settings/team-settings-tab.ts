@@ -286,20 +286,18 @@ export class TeamSettingsModal extends Modal {
     card.setAttribute('data-state-id', stateConfig.stateId);
 
     // Card header
-    const header = card.createDiv({ cls: 'state-card-header' });
-    header.style.cursor = 'pointer';
+    const header = card.createDiv({ cls: 'state-card-header state-card-header-clickable' });
 
     // Left side: drag handle + color dot + title
     const headerLeft = header.createDiv({ cls: 'state-card-header-left' });
 
     // Drag handle (Phase 3)
-    const dragHandle = headerLeft.createDiv({ cls: 'state-drag-handle' });
-    dragHandle.innerHTML = '⋮⋮'; // Vertical ellipsis for drag handle
-    dragHandle.style.cursor = 'grab';
+    const dragHandle = headerLeft.createDiv({ cls: 'state-drag-handle drag-handle-grabbable' });
+    dragHandle.setText('⋮⋮'); // Vertical ellipsis for drag handle
 
     // Color dot
     const colorDot = headerLeft.createDiv({ cls: 'state-color-dot' });
-    colorDot.style.backgroundColor = stateConfig.stateColor;
+    colorDot.setAttribute('style', `background-color: ${stateConfig.stateColor}`);
 
     // Title
     const title = headerLeft.createEl('h5', {
@@ -357,14 +355,14 @@ export class TeamSettingsModal extends Modal {
     // Drag-and-drop event handlers (Phase 3)
     card.addEventListener('dragstart', (e) => {
       card.classList.add('dragging');
-      dragHandle.style.cursor = 'grabbing';
+      card.classList.add('dragging-active');
       e.dataTransfer!.effectAllowed = 'move';
-      e.dataTransfer!.setData('text/html', card.innerHTML);
+      e.dataTransfer!.setData('text/plain', stateConfig.stateId);
     });
 
     card.addEventListener('dragend', (e) => {
       card.classList.remove('dragging');
-      dragHandle.style.cursor = 'grab';
+      card.classList.remove('dragging-active');
     });
 
     card.addEventListener('dragover', (e) => {

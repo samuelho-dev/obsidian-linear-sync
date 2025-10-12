@@ -77,10 +77,6 @@ export class WebhookEndpointService {
       this.api.addRoute(this.endpointPath).post((req, res) => {
         void this.handleWebhook(req, res);
       });
-
-      console.log(
-        `[Linear Sync] Webhook endpoint registered: ${this.endpointPath}`,
-      );
     } catch (error) {
       console.error(
         "[Linear Sync] Failed to register webhook endpoint:",
@@ -97,7 +93,6 @@ export class WebhookEndpointService {
     if (this.api) {
       this.api.unregister();
       delete (this as any).api;
-      console.log("[Linear Sync] Webhook endpoint unregistered");
     }
   }
 
@@ -211,16 +206,10 @@ export class WebhookEndpointService {
   private enqueueEvent(event: WebhookEvent) {
     // Prevent queue overflow
     if (this.eventQueue.length >= this.MAX_QUEUE_SIZE) {
-      console.warn(
-        "[Linear Sync] Event queue full, dropping oldest event",
-      );
       this.eventQueue.shift();
     }
 
     this.eventQueue.push(event);
-    console.log(
-      `[Linear Sync] Event queued: ${event.id} (queue size: ${this.eventQueue.length})`,
-    );
   }
 
   /**

@@ -65,8 +65,6 @@ export default class LinearSyncPlugin extends Plugin {
    * Plugin initialization
    */
   async onload() {
-    console.log('Loading Linear Sync Plugin v2.0.0 - Simplified Architecture');
-
     // Load settings
     await this.loadSettings();
 
@@ -84,7 +82,6 @@ export default class LinearSyncPlugin extends Plugin {
 
     // Check for initial setup
     if (!this.settings.apiKey) {
-      console.log('[Linear Sync] No API key found, showing setup wizard');
       this.showSetupWizard();
       return;
     }
@@ -132,8 +129,6 @@ export default class LinearSyncPlugin extends Plugin {
       );
 
       // Webhook services will be initialized separately when Local REST API is available
-
-      console.log('[Linear Sync] Linear client initialized successfully');
     } catch (error) {
       console.error('[Linear Sync] Failed to initialize Linear client:', error);
       new Notice('❌ Failed to connect to Linear. Check your API key.');
@@ -223,10 +218,6 @@ export default class LinearSyncPlugin extends Plugin {
         this.kanbanDetector.updateCache(file.path, newContent);
       },
     });
-
-    console.log(
-      `[Linear Sync] Registered handlers for team: ${teamConfig.teamName}`,
-    );
   }
 
   /**
@@ -311,9 +302,6 @@ export default class LinearSyncPlugin extends Plugin {
     }
 
     try {
-      console.log(
-        `[Linear Sync] Starting sync for ${enabledTeams.length} team(s)...`,
-      );
       new Notice(`🔄 Syncing ${enabledTeams.length} team(s) with Linear...`);
 
       let totalIssues = 0;
@@ -355,7 +343,6 @@ export default class LinearSyncPlugin extends Plugin {
 
       // Show results
       if (totalErrors > 0) {
-        console.warn(`[Linear Sync] Completed with ${totalErrors} errors`);
         new Notice(
           `⚠️ Synced ${totalIssues} issues with ${totalErrors} errors`,
         );
@@ -364,7 +351,6 @@ export default class LinearSyncPlugin extends Plugin {
           `${totalIssues} issues (${totalErrors} errors)`,
         );
       } else {
-        console.log(`[Linear Sync] Sync completed: ${totalIssues} issues`);
         new Notice(
           `✅ Synced ${totalIssues} issues from ${enabledTeams.length} team(s)`,
         );
@@ -390,10 +376,6 @@ export default class LinearSyncPlugin extends Plugin {
       window.setInterval(() => {
         void this.performFullSync();
       }, intervalMs),
-    );
-
-    console.log(
-      `[Linear Sync] Polling enabled every ${this.settings.pollingConfig.intervalMinutes} minutes`,
     );
   }
 
@@ -424,7 +406,6 @@ export default class LinearSyncPlugin extends Plugin {
   private setupWebhookServices() {
     // Check if Local REST API is available
     if (!this.app.plugins?.enabledPlugins?.has("obsidian-local-rest-api")) {
-      console.warn('[Linear Sync] Local REST API plugin not available');
       return;
     }
 
@@ -450,8 +431,6 @@ export default class LinearSyncPlugin extends Plugin {
         );
         this.webhookProcessor.start();
       }
-
-      console.log('[Linear Sync] Webhook services initialized');
     } catch (error) {
       console.error('[Linear Sync] Failed to setup webhook services:', error);
       new Notice('❌ Failed to setup webhook endpoint');
@@ -521,7 +500,6 @@ export default class LinearSyncPlugin extends Plugin {
 
     // Save migrated data
     if (needsMigration) {
-      console.log('[Linear Sync] Migrated state configs to include isEnabled and displayOrder fields');
       await this.saveSettings();
     }
   }
@@ -558,8 +536,6 @@ export default class LinearSyncPlugin extends Plugin {
    * Plugin cleanup
    */
   onunload() {
-    console.log('Unloading Linear Sync Plugin');
-
     // Stop event manager (handlers are automatically cleaned up by Obsidian)
     if (this.eventManager) {
       this.eventManager.stop();
