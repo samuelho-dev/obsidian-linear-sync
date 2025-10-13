@@ -67,12 +67,20 @@ export class VaultAdapter {
   /**
    * Delete file
    *
+   * Moves file to trash (respects user's system trash settings).
+   * Falls back to permanent deletion if trash fails.
+   *
    * @param path - File path relative to vault root
    */
   async delete(path: string) {
     const file = this.app.vault.getAbstractFileByPath(path);
     if (file && file instanceof TFile) {
-      await this.app.vault.delete(file);
+      try {
+        await this.app.fileManager.trashFile(file);
+      } catch (error) {
+        console.error('[Linear Sync] Failed to trash file, using permanent delete:', error);
+        await this.app.vault.delete(file);
+      }
     }
   }
 
@@ -127,12 +135,20 @@ export class VaultAdapter {
   /**
    * Delete folder and all its contents
    *
+   * Moves folder to trash (respects user's system trash settings).
+   * Falls back to permanent deletion if trash fails.
+   *
    * @param path - Folder path to delete
    */
   async deleteFolder(path: string) {
     const folder = this.app.vault.getAbstractFileByPath(path);
     if (folder && folder instanceof TFolder) {
-      await this.app.vault.delete(folder, true);
+      try {
+        await this.app.fileManager.trashFile(folder);
+      } catch (error) {
+        console.error('[Linear Sync] Failed to trash folder, using permanent delete:', error);
+        await this.app.vault.delete(folder, true);
+      }
     }
   }
 
