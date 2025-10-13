@@ -297,7 +297,7 @@ export class TeamSettingsModal extends Modal {
 
     // Color dot
     const colorDot = headerLeft.createDiv({ cls: 'state-color-dot' });
-    colorDot.setAttribute('style', `background-color: ${stateConfig.stateColor}`);
+    colorDot.style.setProperty('background-color', stateConfig.stateColor);
 
     // Title
     const title = headerLeft.createEl('h5', {
