@@ -14,6 +14,13 @@ import type LinearSyncPlugin from '../main';
 import type { TeamConfig, StateConfig } from '../config/settings';
 
 /**
+ * HTMLElement with drag offset for drag-and-drop calculations
+ */
+interface DraggableElement extends HTMLElement {
+  offset: number;
+}
+
+/**
  * Team Settings Modal
  *
  * Modal for configuring a single team's settings.
@@ -297,7 +304,7 @@ export class TeamSettingsModal extends Modal {
 
     // Color dot
     const colorDot = headerLeft.createDiv({ cls: 'state-color-dot' });
-    colorDot.style.setProperty('background-color', stateConfig.stateColor);
+    colorDot.style.setProperty('--state-color', stateConfig.stateColor);
 
     // Title
     const title = headerLeft.createEl('h5', {
@@ -465,17 +472,17 @@ export class TeamSettingsModal extends Modal {
   /**
    * Get element after which dragged card should be inserted (Phase 3)
    */
-  private getDragAfterElement(container: HTMLElement, y: number) {
+  private getDragAfterElement(container: HTMLElement, y: number): DraggableElement | null {
     const draggableElements = Array.from(
       container.querySelectorAll('.state-config-card:not(.dragging)'),
     ) as HTMLElement[];
 
-    return draggableElements.reduce<HTMLElement | null>((closest, child) => {
+    return draggableElements.reduce<DraggableElement | null>((closest, child) => {
       const box = child.getBoundingClientRect();
       const offset = y - box.top - box.height / 2;
 
-      if (offset < 0 && (!closest || offset > (closest as any).offset)) {
-        return Object.assign(child, { offset });
+      if (offset < 0 && (!closest || offset > closest.offset)) {
+        return Object.assign(child, { offset }) as DraggableElement;
       } else {
         return closest;
       }
