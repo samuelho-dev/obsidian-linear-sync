@@ -658,6 +658,7 @@
   height: 12px;
   border-radius: 50%;
   border: 1px solid var(--background-modifier-border);
+  background-color: var(--state-color, var(--text-muted));
   flex-shrink: 0;
 }
 
